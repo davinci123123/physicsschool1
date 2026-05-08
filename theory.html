@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теория - Physics School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700&family=Montserrat:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20260329-1">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="topbar">
+        <div class="topbar__brand">
+          <a class="logo logo-btn" href="/" style="text-decoration: none;">Physics <span class="logo__sub">School</span></a>
+        </div>
+        <div class="topbar__actions">
+          <a class="btn btn-solve theory-btn-pdf" href="/theory.pdf?v=1" download>Скачать PDF</a>
+        </div>
+      </div>
+      <p class="tagline">Теория по темам калькулятора. На главной откройте вкладку через меню «Теория».</p>
+    </header>
+
+    <main class="main">
+      <nav class="theory-toc card theory-card" style="margin-bottom: 1rem;" aria-label="Содержание">
+        <a href="#t-kinematics">Кинематика</a>
+        <a href="#t-dynamics">Динамика</a>
+        <a href="#t-forces">Силы</a>
+        <a href="#t-energy">Работа и мощность</a>
+        <a href="#t-hydro">Давление</a>
+        <a href="#t-electric">Электричество</a>
+        <a href="#t-heat">Теплота</a>
+      </nav>
+
+      <article class="card theory-section" id="t-kinematics">
+        <h3>1. Кинематика</h3>
+        <p>Механическое движение - изменение положения тела относительно других тел. <strong>Путь</strong> \(s\) - длина траектории; <strong>перемещение</strong> - вектор от начала к концу движения.</p>
+        <p><strong>Равномерное прямолинейное:</strong> \(v=\mathrm{const}\), \(s=vt\), \(v=s/t\).</p>
+        <p><strong>Равноускоренное:</strong> \(v=v_0+at\), \(s=v_0t+\dfrac{at^2}{2}\), \(v^2-v_0^2=2as\), \(s=\dfrac{(v_0+v)t}{2}\). При \(v_0=0\): \(v=at\), \(s=\dfrac{at^2}{2}\).</p>
+        <p><strong>Свободное падение</strong> (без сопротивления воздуха): ускорение \(g\) (\(\approx 9{,}8\) или \(10\) м/с²).</p>
+      </article>
+      <article class="card theory-section" id="t-dynamics">
+        <h3>2. Динамика</h3>
+        <p><strong>Второй закон Ньютона:</strong> \(F=ma\).</p>
+        <p><strong>Вес:</strong> \(P=mg\).</p>
+      </article>
+      <article class="card theory-section" id="t-forces">
+        <h3>3. Силы</h3>
+        <p><strong>Архимед:</strong> \(F_A=\rho g V\).</p>
+        <p><strong>Гук:</strong> \(F=kx\).</p>
+        <p><strong>Трение:</strong> \(F_{\text{тр}}=\mu N\).</p>
+        <p><strong>Тяготение:</strong> \(F=G\dfrac{m_1m_2}{r^2}\).</p>
+        <p><strong>Кулон:</strong> \(F=k\dfrac{|q_1q_2|}{r^2}\).</p>
+      </article>
+      <article class="card theory-section" id="t-energy">
+        <h3>4. Работа и мощность</h3>
+        <p>\(A=Fs\cos\alpha\), при \(\alpha=0^\circ\): \(A=Fs\). \(P=A/t\), \(P=Fv\).</p>
+      </article>
+      <article class="card theory-section" id="t-hydro">
+        <h3>5. Давление и плотность</h3>
+        <p>\(p=F/S\), \(\rho=m/V\), \(p=\rho gh\).</p>
+      </article>
+      <article class="card theory-section" id="t-electric">
+        <h3>6. Электричество</h3>
+        <p>\(U=IR\), \(P=UI=I^2R=U^2/R\).</p>
+      </article>
+      <article class="card theory-section" id="t-heat">
+        <h3>7. Теплота</h3>
+        <p>\(Q=cm\Delta t\), \(Q=\lambda m\).</p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>Учебный справочник. Проверяйте условие задачи и чертите схему.</p>
+    </footer>
+  </div>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

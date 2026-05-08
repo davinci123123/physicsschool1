@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58b6ff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#8a5bff" stop-opacity="0.12"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M 32 0 L 32 64 M 0 32 L 64 32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- soft blobs -->
+  <circle cx="280" cy="160" r="210" fill="url(#g)" filter="url(#blur)"/>
+  <circle cx="1400" cy="140" r="220" fill="url(#g)" filter="url(#blur)"/>
+  <circle cx="1180" cy="820" r="240" fill="url(#g)" filter="url(#blur)"/>
+
+  <!-- atom-ish -->
+  <g transform="translate(1210 280)" opacity="0.22">
+    <ellipse cx="0" cy="0" rx="120" ry="46" fill="none" stroke="#58b6ff" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="120" ry="46" fill="none" stroke="#8a5bff" stroke-width="2" transform="rotate(60)"/>
+    <ellipse cx="0" cy="0" rx="120" ry="46" fill="none" stroke="#49d39a" stroke-width="2" transform="rotate(-60)"/>
+    <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+    <circle cx="108" cy="8" r="4" fill="#58b6ff"/>
+    <circle cx="-72" cy="62" r="4" fill="#8a5bff"/>
+    <circle cx="-40" cy="-72" r="4" fill="#49d39a"/>
+  </g>
+
+  <!-- wave -->
+  <path d="M 90 740 C 230 660, 360 820, 520 740 C 680 660, 820 820, 980 740 C 1140 660, 1280 820, 1440 740"
+        fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+
+  <!-- formulas -->
+  <g fill="#ffffff" fill-opacity="0.18" font-family="JetBrains Mono, ui-monospace, monospace" font-size="22">
+    <text x="130" y="140">F = ma</text>
+    <text x="180" y="210">s = vt</text>
+    <text x="136" y="280">p = ρgh</text>
+    <text x="1320" y="700">U = IR</text>
+    <text x="1250" y="760">Q = cmΔt</text>
+    <text x="1180" y="820">F = kq₁q₂/r²</text>
+  </g>
+</svg>

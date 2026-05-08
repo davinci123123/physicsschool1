@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Физика - школьные задачи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20260329-1">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="topbar">
+        <div class="topbar__brand">
+          <button type="button" class="logo logo-btn" aria-label="На главную" data-go-tab="home">
+            <span class="logo__mark" aria-hidden="true"></span>
+            <span>Physics <span class="logo__sub">School</span></span>
+          </button>
+          <details class="site-menu">
+            <summary class="site-menu__btn" aria-label="Открыть меню навигации">
+              <span></span><span></span><span></span>
+            </summary>
+            <div class="site-menu__list">
+              <button type="button" data-go-tab="kinematics">Кинематика</button>
+              <button type="button" data-go-tab="dynamics">Динамика</button>
+              <button type="button" data-go-tab="forces">Силы</button>
+              <button type="button" data-go-tab="energy">Работа и мощность</button>
+              <button type="button" data-go-tab="hydro">Давление и плотность</button>
+              <button type="button" data-go-tab="electric">Электричество</button>
+              <button type="button" data-go-tab="heat">Теплота</button>
+              <button type="button" data-go-tab="theory">Теория</button>
+              <button type="button" data-go-tab="ai">Моя задача</button>
+            </div>
+          </details>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <span class="theme-toggle__icon" aria-hidden="true"></span>
+            <span class="theme-toggle__text">Тема</span>
+          </button>
+        </div>
+      </div>
+      <p class="tagline">Формулы, тренажеры и пошаговые решения в одном месте.</p>
+    </header>
+
+    <main class="main">
+      <section id="panel-home" class="panel is-active" role="tabpanel">
+        <article class="hero">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="hero__content">
+            <p class="hero__kicker">Physics School</p>
+            <h2>Как можно больше возможностей для подготовки по физике</h2>
+            <p>Тренируйтесь на формулах и решайте свои задачи пошагово.</p>
+            <div class="hero__chips">
+              <button type="button" class="hero__chip-btn" data-go-tab="kinematics">Кинематика</button>
+              <button type="button" class="hero__chip-btn" data-go-tab="theory">Теория</button>
+              <button type="button" class="hero__chip-btn" data-go-tab="electric">Электричество</button>
+              <button type="button" class="hero__chip-btn" data-go-tab="ai">Моя задача</button>
+            </div>
+          </div>
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__phone"></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="panel-kinematics" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Кинематика</h2>
+          <p>Равномерное и равноускоренное движение. Оставьте пустым то, что нужно найти.</p>
+        </div>
+
+        <article class="card">
+          <h3>Равномерное прямолинейное</h3>
+          <p class="formula">\(s = vt\)</p>
+          <div class="grid-inputs" data-solver="uniform">
+            <label>Путь \(s\), м <input type="text" inputmode="decimal" name="s" placeholder="?"></label>
+            <label>Скорость \(v\), м/с <input type="text" inputmode="decimal" name="v" placeholder="?"></label>
+            <label>Время \(t\), с <input type="text" inputmode="decimal" name="t" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="uniform">Решить</button>
+          <div class="result" data-result="uniform" hidden></div>
+        </article>
+
+        <article class="card">
+          <h3>Равноускоренное, \(v_0 = 0\)</h3>
+          <p class="formula">\(v = at,\quad s = \frac{at^2}{2}\)</p>
+          <div class="grid-inputs" data-solver="accel0">
+            <label>Ускорение \(a\), м/с² <input type="text" inputmode="decimal" name="a" placeholder="?"></label>
+            <label>Время \(t\), с <input type="text" inputmode="decimal" name="t" placeholder="?"></label>
+            <label>Скорость \(v\), м/с <input type="text" inputmode="decimal" name="v" placeholder="?"></label>
+            <label>Путь \(s\), м <input type="text" inputmode="decimal" name="s" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="accel0">Решить</button>
+          <div class="result" data-result="accel0" hidden></div>
+        </article>
+
+        <article class="card">
+          <h3>Равноускоренное (общий случай)</h3>
+          <p class="formula">\(v = v_0 + at,\quad s = v_0 t + \frac{at^2}{2},\quad v^2 - v_0^2 = 2as\)</p>
+          <p class="hint">Оставьте пустой ровно одну величину - остальные четыре заполните (если для неё хватает данных, ответ будет найден).</p>
+          <div class="grid-inputs grid-inputs--5" data-solver="accelFull">
+            <label>\(v_0\), м/с <input type="text" inputmode="decimal" name="v0" placeholder="?"></label>
+            <label>\(v\), м/с <input type="text" inputmode="decimal" name="v" placeholder="?"></label>
+            <label>\(a\), м/с² <input type="text" inputmode="decimal" name="a" placeholder="?"></label>
+            <label>\(t\), с <input type="text" inputmode="decimal" name="t" placeholder="?"></label>
+            <label>\(s\), м <input type="text" inputmode="decimal" name="s" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="accelFull">Решить</button>
+          <div class="result" data-result="accelFull" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-dynamics" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Динамика</h2>
+        </div>
+        <article class="card">
+          <h3>Второй закон Ньютона</h3>
+          <p class="formula">\(F = ma\)</p>
+          <div class="grid-inputs" data-solver="newton">
+            <label>Сила \(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>Масса \(m\), кг <input type="text" inputmode="decimal" name="m" placeholder="?"></label>
+            <label>Ускорение \(a\), м/с² <input type="text" inputmode="decimal" name="a" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="newton">Решить</button>
+          <div class="result" data-result="newton" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Вес тела</h3>
+          <p class="formula">\(P = mg\)</p>
+          <label class="inline-g">\(g\), м/с²
+            <select id="select-g">
+              <option value="9.8" selected>9,8</option>
+              <option value="10">10 (часто в задачах)</option>
+            </select>
+          </label>
+          <div class="grid-inputs" data-solver="weight">
+            <label>Вес \(P\), Н <input type="text" inputmode="decimal" name="P" placeholder="?"></label>
+            <label>Масса \(m\), кг <input type="text" inputmode="decimal" name="m" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="weight">Решить</button>
+          <div class="result" data-result="weight" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-forces" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Силы: Архимед, упругость, трение, тяготение, Кулон</h2>
+          <p>Две величины из трёх в формуле (или три из четырёх для тяготения и Кулона). Оставьте неизвестную пустой.</p>
+        </div>
+
+        <article class="card">
+          <h3>Сила Архимеда</h3>
+          <p class="formula">\(F_A = \rho g V\) &nbsp;- \(V\) объём <strong>вытесненной</strong> жидкости (погружённой части тела), \(\rho\) - плотность жидкости.</p>
+          <label class="inline-g">\(g\), м/с²
+            <select id="select-g-arch">
+              <option value="9.8" selected>9,8</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <div class="grid-inputs" data-solver="archimedes">
+            <label>Выталкивающая сила \(F_A\), Н <input type="text" inputmode="decimal" name="Fa" placeholder="?"></label>
+            <label>Плотность жидкости \(\rho\), кг/м³ <input type="text" inputmode="decimal" name="rho" placeholder="?"></label>
+            <label>Объём \(V\), м³ <input type="text" inputmode="decimal" name="V" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="archimedes">Решить</button>
+          <div class="result" data-result="archimedes" hidden></div>
+        </article>
+
+        <article class="card">
+          <h3>Сила упругости (закон Гука)</h3>
+          <p class="formula">\(F = kx\) &nbsp;(\(x\) - модуль деформации: удлинение или сжатие пружины)</p>
+          <div class="grid-inputs" data-solver="hooke">
+            <label>Сила \(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>Жёсткость \(k\), Н/м <input type="text" inputmode="decimal" name="k" placeholder="?"></label>
+            <label>Деформация \(x\), м <input type="text" inputmode="decimal" name="x" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="hooke">Решить</button>
+          <div class="result" data-result="hooke" hidden></div>
+        </article>
+
+        <article class="card">
+          <h3>Сила трения скольжения</h3>
+          <p class="formula">\(F_{\text{тр}} = \mu N\) &nbsp;(\(N\) - модуль силы нормального давления, часто \(N = mg\) на горизонтальной плоскости)</p>
+          <div class="grid-inputs" data-solver="friction">
+            <label>Сила трения \(F_{\text{тр}}\), Н <input type="text" inputmode="decimal" name="Ftr" placeholder="?"></label>
+            <label>Коэффициент \(\mu\) <input type="text" inputmode="decimal" name="mu" placeholder="?"></label>
+            <label>Нормальная сила \(N\), Н <input type="text" inputmode="decimal" name="N" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="friction">Решить</button>
+          <div class="result" data-result="friction" hidden></div>
+        </article>
+
+        <article class="card">
+          <h3>Закон всемирного тяготения</h3>
+          <p class="formula">\(F = G\dfrac{m_1 m_2}{r^2}\), &nbsp;\(G \approx 6{,}67\cdot 10^{-11}\) Н·м²/кг²</p>
+          <p class="hint">Оставьте пустой одну из величин: \(F\), \(m_1\), \(m_2\), \(r\) (радиус расстояния между центрами).</p>
+          <div class="grid-inputs grid-inputs--4" data-solver="gravitation">
+            <label>Сила \(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>Масса \(m_1\), кг <input type="text" inputmode="decimal" name="m1" placeholder="?"></label>
+            <label>Масса \(m_2\), кг <input type="text" inputmode="decimal" name="m2" placeholder="?"></label>
+            <label>Расстояние \(r\), м <input type="text" inputmode="decimal" name="r" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="gravitation">Решить</button>
+          <div class="result" data-result="gravitation" hidden></div>
+        </article>
+
+        <article class="card">
+          <h3>Закон Кулона (вакуум / воздух, точечные заряды)</h3>
+          <p class="formula">\(F = k\dfrac{|q_1 q_2|}{r^2}\), &nbsp;в расчёте: \(F = k\dfrac{q_1 q_2}{r^2}\) (знак \(F\) - согласованность на прямой: одноимённые заряды - отталкивание).</p>
+          <p class="hint">\(k = \dfrac{1}{4\pi\varepsilon_0} \approx 8{,}99\cdot 10^9\) Н·м²/кл². Заряды \(q_1\), \(q_2\) в <strong>кулонах</strong>, \(r\) - расстояние между центрами, м.</p>
+          <div class="grid-inputs grid-inputs--4" data-solver="coulomb">
+            <label>Сила \(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>Заряд \(q_1\), Кл <input type="text" inputmode="decimal" name="q1" placeholder="?"></label>
+            <label>Заряд \(q_2\), Кл <input type="text" inputmode="decimal" name="q2" placeholder="?"></label>
+            <label>Расстояние \(r\), м <input type="text" inputmode="decimal" name="r" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="coulomb">Решить</button>
+          <div class="result" data-result="coulomb" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-energy" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Работа и мощность</h2>
+        </div>
+        <article class="card">
+          <h3>Механическая работа</h3>
+          <p class="formula">\(A = Fs\cos\alpha\) &nbsp;·&nbsp; здесь \(\alpha = 0°\), \(A = Fs\)</p>
+          <div class="grid-inputs" data-solver="work">
+            <label>Работа \(A\), Дж <input type="text" inputmode="decimal" name="A" placeholder="?"></label>
+            <label>Сила \(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>Перемещение \(s\), м <input type="text" inputmode="decimal" name="s" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="work">Решить</button>
+          <div class="result" data-result="work" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Мощность</h3>
+          <p class="formula">\(P = \dfrac{A}{t}\)</p>
+          <div class="grid-inputs" data-solver="power">
+            <label>Мощность \(P\), Вт <input type="text" inputmode="decimal" name="P" placeholder="?"></label>
+            <label>Работа \(A\), Дж <input type="text" inputmode="decimal" name="A" placeholder="?"></label>
+            <label>Время \(t\), с <input type="text" inputmode="decimal" name="t" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="power">Решить</button>
+          <div class="result" data-result="power" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Мощность при постоянной силе</h3>
+          <p class="formula">\(P = Fv\) &nbsp;(\(F\) и \(v\) по одной линии)</p>
+          <div class="grid-inputs" data-solver="powerFv">
+            <label>\(P\), Вт <input type="text" inputmode="decimal" name="P" placeholder="?"></label>
+            <label>\(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>\(v\), м/с <input type="text" inputmode="decimal" name="v" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="powerFv">Решить</button>
+          <div class="result" data-result="powerFv" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-hydro" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Давление и плотность</h2>
+        </div>
+        <article class="card">
+          <h3>Давление</h3>
+          <p class="formula">\(p = \dfrac{F}{S}\)</p>
+          <div class="grid-inputs" data-solver="pressure">
+            <label>Давление \(p\), Па <input type="text" inputmode="decimal" name="p" placeholder="?"></label>
+            <label>Сила \(F\), Н <input type="text" inputmode="decimal" name="F" placeholder="?"></label>
+            <label>Площадь \(S\), м² <input type="text" inputmode="decimal" name="S" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="pressure">Решить</button>
+          <div class="result" data-result="pressure" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Плотность</h3>
+          <p class="formula">\(\rho = \dfrac{m}{V}\)</p>
+          <div class="grid-inputs" data-solver="density">
+            <label>Плотность \(\rho\), кг/м³ <input type="text" inputmode="decimal" name="rho" placeholder="?"></label>
+            <label>Масса \(m\), кг <input type="text" inputmode="decimal" name="m" placeholder="?"></label>
+            <label>Объём \(V\), м³ <input type="text" inputmode="decimal" name="V" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="density">Решить</button>
+          <div class="result" data-result="density" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Гидростатическое давление</h3>
+          <p class="formula">\(p = \rho gh\)</p>
+          <label class="inline-g">\(g\), м/с²
+            <select id="select-g-hydro">
+              <option value="9.8" selected>9,8</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <div class="grid-inputs" data-solver="hydrostatic">
+            <label>\(p\), Па <input type="text" inputmode="decimal" name="p" placeholder="?"></label>
+            <label>\(\rho\), кг/м³ <input type="text" inputmode="decimal" name="rho" placeholder="?"></label>
+            <label>Высота столба \(h\), м <input type="text" inputmode="decimal" name="h" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="hydrostatic">Решить</button>
+          <div class="result" data-result="hydrostatic" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-electric" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Электричество</h2>
+        </div>
+        <article class="card">
+          <h3>Закон Ома для участка</h3>
+          <p class="formula">\(U = IR\)</p>
+          <div class="grid-inputs" data-solver="ohm">
+            <label>Напряжение \(U\), В <input type="text" inputmode="decimal" name="U" placeholder="?"></label>
+            <label>Сила тока \(I\), А <input type="text" inputmode="decimal" name="I" placeholder="?"></label>
+            <label>Сопротивление \(R\), Ом <input type="text" inputmode="decimal" name="R" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="ohm">Решить</button>
+          <div class="result" data-result="ohm" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Мощность тока</h3>
+          <p class="formula">\(P = UI = I^2 R = \dfrac{U^2}{R}\)</p>
+          <p class="hint">Введите две величины - третья будет найдена (через \(U=IR\)).</p>
+          <div class="grid-inputs" data-solver="electricPower">
+            <label>\(P\), Вт <input type="text" inputmode="decimal" name="P" placeholder="?"></label>
+            <label>\(U\), В <input type="text" inputmode="decimal" name="U" placeholder="?"></label>
+            <label>\(I\), А <input type="text" inputmode="decimal" name="I" placeholder="?"></label>
+            <label>\(R\), Ом <input type="text" inputmode="decimal" name="R" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="electricPower">Решить</button>
+          <div class="result" data-result="electricPower" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-heat" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Теплота</h2>
+        </div>
+        <article class="card">
+          <h3>Нагревание вещества</h3>
+          <p class="formula">\(Q = cm\Delta t\)</p>
+          <div class="grid-inputs" data-solver="heat">
+            <label>Теплота \(Q\), Дж <input type="text" inputmode="decimal" name="Q" placeholder="?"></label>
+            <label>Уд. теплоёмкость \(c\), Дж/(кг·°C) <input type="text" inputmode="decimal" name="c" placeholder="?"></label>
+            <label>Масса \(m\), кг <input type="text" inputmode="decimal" name="m" placeholder="?"></label>
+            <label>\(\Delta t\), °C <input type="text" inputmode="decimal" name="dt" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="heat">Решить</button>
+          <div class="result" data-result="heat" hidden></div>
+        </article>
+        <article class="card">
+          <h3>Плавление (без формулы теплоты плавления)</h3>
+          <p class="formula">\(Q = \lambda m\) &nbsp;(\(\lambda\) - удельная теплота плавления)</p>
+          <div class="grid-inputs" data-solver="melt">
+            <label>\(Q\), Дж <input type="text" inputmode="decimal" name="Q" placeholder="?"></label>
+            <label>\(\lambda\), Дж/кг <input type="text" inputmode="decimal" name="lambda" placeholder="?"></label>
+            <label>\(m\), кг <input type="text" inputmode="decimal" name="m" placeholder="?"></label>
+          </div>
+          <button type="button" class="btn btn-solve" data-solve="melt">Решить</button>
+          <div class="result" data-result="melt" hidden></div>
+        </article>
+      </section>
+
+      <section id="panel-theory" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Теория</h2>
+          <p>Сжатый справочник по темам калькулятора. Полная версия для печати - в PDF; на отдельной странице - удобно читать с телефона.</p>
+        </div>
+        <article class="card theory-card">
+          <div class="theory-actions">
+            <a class="btn btn-solve theory-btn-pdf" href="/theory.pdf?v=1" download>Скачать теория.pdf</a>
+            <a class="btn btn-secondary" href="/theory.html?v=1" target="_blank" rel="noopener">Открыть на отдельной странице</a>
+          </div>
+          <nav class="theory-toc" aria-label="Содержание">
+            <a href="#t-kinematics">Кинематика</a>
+            <a href="#t-dynamics">Динамика</a>
+            <a href="#t-forces">Силы</a>
+            <a href="#t-energy">Работа и мощность</a>
+            <a href="#t-hydro">Давление и плотность</a>
+            <a href="#t-electric">Электричество</a>
+            <a href="#t-heat">Теплота</a>
+          </nav>
+        </article>
+        <article class="card theory-section" id="t-kinematics">
+          <h3>1. Кинематика</h3>
+          <p>Механическое движение - изменение положения тела относительно других тел. <strong>Путь</strong> \(s\) - длина траектории; <strong>перемещение</strong> - вектор от начала к концу движения.</p>
+          <p><strong>Равномерное прямолинейное:</strong> \(v=\mathrm{const}\), \(s=vt\), \(v=s/t\).</p>
+          <p><strong>Равноускоренное:</strong> \(v=v_0+at\), \(s=v_0t+\dfrac{at^2}{2}\), \(v^2-v_0^2=2as\), \(s=\dfrac{(v_0+v)t}{2}\). При \(v_0=0\): \(v=at\), \(s=\dfrac{at^2}{2}\).</p>
+          <p><strong>Свободное падение</strong> (идеально, без сопротивления): ускорение \(g\) (\(\approx 9{,}8\) или \(10\) м/с² в задачах).</p>
+        </article>
+        <article class="card theory-section" id="t-dynamics">
+          <h3>2. Динамика</h3>
+          <p><strong>Второй закон Ньютона:</strong> \(F=ma\) - равнодействующая сил даёт ускорение.</p>
+          <p><strong>Вес:</strong> \(P=mg\) - сила давления на опору/подвес (в простых случаях связана с силой тяжести).</p>
+        </article>
+        <article class="card theory-section" id="t-forces">
+          <h3>3. Силы</h3>
+          <p><strong>Архимед:</strong> \(F_A=\rho g V\) - \(V\) объём <em>вытесненной</em> жидкости.</p>
+          <p><strong>Гук:</strong> \(F=kx\).</p>
+          <p><strong>Трение скольжения:</strong> \(F_{\text{тр}}=\mu N\).</p>
+          <p><strong>Тяготение:</strong> \(F=G\dfrac{m_1m_2}{r^2}\), \(G\approx 6{,}67\cdot 10^{-11}\) Н·м²/кг².</p>
+          <p><strong>Кулон:</strong> \(F=k\dfrac{|q_1q_2|}{r^2}\), \(k\approx 8{,}99\cdot 10^9\) Н·м²/кл².</p>
+        </article>
+        <article class="card theory-section" id="t-energy">
+          <h3>4. Работа и мощность</h3>
+          <p><strong>Работа:</strong> \(A=Fs\cos\alpha\); при движении вдоль силы \(A=Fs\).</p>
+          <p><strong>Мощность:</strong> \(P=\dfrac{A}{t}\); при силе вдоль скорости \(P=Fv\).</p>
+        </article>
+        <article class="card theory-section" id="t-hydro">
+          <h3>5. Давление и плотность</h3>
+          <p><strong>Давление:</strong> \(p=\dfrac{F}{S}\). <strong>Плотность:</strong> \(\rho=\dfrac{m}{V}\).</p>
+          <p><strong>Гидростатика:</strong> \(p=\rho gh\) (к глубине; на поверхности может быть внешнее давление).</p>
+        </article>
+        <article class="card theory-section" id="t-electric">
+          <h3>6. Электричество</h3>
+          <p><strong>Ом:</strong> \(U=IR\). <strong>Мощность тока:</strong> \(P=UI=I^2R=\dfrac{U^2}{R}\).</p>
+        </article>
+        <article class="card theory-section" id="t-heat">
+          <h3>7. Теплота</h3>
+          <p><strong>Нагревание:</strong> \(Q=cm\Delta t\). <strong>Плавление:</strong> \(Q=\lambda m\).</p>
+        </article>
+      </section>
+
+      <section id="panel-ai" class="panel" role="tabpanel" hidden>
+        <div class="panel__intro">
+          <h2>Решить свою задачу</h2>
+          <p>Вставьте условие или загрузите текстовый файл - решение сформирует нейросеть через локальный сервер (нужен ключ API).</p>
+        </div>
+
+        <div class="ai-region-note" role="note">
+          <strong>Сообщение «Country, region, or territory not supported»?</strong>
+          Это ограничение <em>официального API OpenAI</em> по стране. Обойти: выберите ниже другой провайдер (например OpenRouter или Groq - регистрация и ключ на их сайте) или поставьте <strong>Ollama</strong> локально - тогда интернет к модели не нужен.
+        </div>
+
+        <details class="details-solution ai-models-guide">
+          <summary>Какие модели лучше для олимпиадных задач по физике?</summary>
+          <div class="solution-body">
+            <p><strong>Сложные олимпиадные постановки</strong> (несколько этапов, нестандартная геометрия, строгие оценки) надёжнее дают крупные «рассуждающие» модели:</p>
+            <ul>
+              <li><strong>OpenAI:</strong> <code>gpt-4o</code>, <code>o1</code> / <code>o3-mini</code> (если доступны по API и региону).</li>
+              <li><strong>Через OpenRouter</strong> (актуальные имена смотрите в каталоге): модели уровня Claude 3.5 Sonnet / Opus, <code>deepseek/deepseek-r1</code> или <code>deepseek-chat</code>, <code>openai/gpt-4o</code> и аналоги.</li>
+              <li><strong>Локально (Ollama):</strong> ориентир - модели порядка <strong>70B+</strong> параметров; маленькие (7–8B) чаще ошибаются в длинной физике.</li>
+            </ul>
+            <p><strong>Быстро и дёшево</strong> (<code>gpt-4o-mini</code>, Llama 3.3 на Groq): хорошо для типовых школьных задач; для настоящих олимпиадных финалов проверяйте ответ вручную или усильте модель.</p>
+            <p>Наборы моделей на хостингах меняются - перед экзаменом откройте сайт провайдера и выберите свежую сильную модель.</p>
+          </div>
+        </details>
+
+        <div class="ai-banner" id="ai-server-banner" role="status"></div>
+
+        <article class="card card--ai">
+          <label class="ai-label" for="ai-text">Текст задачи</label>
+          <textarea id="ai-text" class="ai-textarea" rows="12" placeholder="Вставьте условие целиком: данные, вопрос, что найти…"></textarea>
+
+          <div class="ai-row">
+            <label class="ai-file">
+              <input type="file" id="ai-file" accept=".txt,.md,text/plain" hidden>
+              <span class="btn btn-secondary">Загрузить файл .txt / .md</span>
+            </label>
+            <span class="ai-hint" id="ai-file-name"></span>
+          </div>
+
+          <div class="ai-provider-row">
+            <label class="ai-provider-label" for="ai-provider">Провайдер API</label>
+            <select id="ai-provider" class="ai-select">
+              <option value="openai">OpenAI (api.openai.com)</option>
+              <option value="openrouter">OpenRouter - если OpenAI «не поддерживает страну»</option>
+              <option value="groq">Groq (быстро, свой ключ на groq.com)</option>
+              <option value="together">Together AI</option>
+              <option value="ollama">Ollama на этом ПК (без облачного ключа)</option>
+              <option value="custom">Свой Base URL (поле ниже)</option>
+            </select>
+          </div>
+
+          <div class="grid-inputs ai-grid">
+            <label>Ключ API (если не задан в сервере)
+              <input type="password" id="ai-api-key" autocomplete="off" placeholder="Вставьте ключ выбранного провайдера">
+            </label>
+            <label>Модель
+              <input type="text" id="ai-model" value="gpt-4o-mini" placeholder="идентификатор модели">
+            </label>
+            <label>Base URL
+              <input type="text" id="ai-base-url" placeholder="заполнится при выборе провайдера">
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-solve" id="ai-submit">Решить задачу</button>
+          <p class="ai-footnote">OpenRouter: ключ и список моделей - <a href="https://openrouter.ai/" target="_blank" rel="noopener">openrouter.ai</a>. Groq - <a href="https://console.groq.com/" target="_blank" rel="noopener">console.groq.com</a>. Ключ можно задать в <code>OPENAI_API_KEY</code> при запуске сервера. Для Ollama: <code>ollama serve</code>, модель - например <code>llama3.2</code>.</p>
+
+          <div class="ai-output" id="ai-output-wrap" hidden>
+            <h4 class="ai-output-title">Решение</h4>
+            <div class="solution-md" id="ai-solution"></div>
+          </div>
+          <div class="result is-error" id="ai-error" hidden></div>
+        </article>
+
+        <article class="card ai-history-card">
+          <h3 class="ai-history-heading">История решений</h3>
+          <p class="ai-history-note">Хранится только в этом браузере на этом устройстве (до 25 записей).</p>
+          <ul class="ai-history-list" id="ai-history-list" aria-label="Список сохранённых решений"></ul>
+          <button type="button" class="btn btn-secondary" id="ai-history-clear">Очистить всю историю</button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Учебный калькулятор. В задачах проверяйте условие и чертите схему - программа не заменяет ход решения.</p>
+    </footer>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script defer src="/app.js?v=20260329-1"></script>
+</body>
+</html>
